@@ -1,0 +1,19 @@
+{
+  "name": "jjw013-tech-debt",
+  "owner": {
+    "name": "Joe Woods"
+  },
+  "metadata": {
+    "description": "Harness-agnostic skill pack that audits a codebase for technical debt across ten categories."
+  },
+  "plugins": [
+    {
+      "name": "tech-debt-skill",
+      "source": {
+        "source": "github",
+        "repo": "jjw013/tech-debt-skill"
+      },
+      "description": "Audit a codebase for technical debt across ten categories — dependencies, documentation, bugs & logic, performance, security, test coverage, dead code, accessibility, TODO/FIXME, and licensing — then either write tickets or dispatch parallel fixes. Hard guardrails: never auto-merges, never force-pushes, never touches auth/crypto/payments/migrations without human confirmation."
+    }
+  ]
+}
