@@ -6,20 +6,33 @@ This guide gets you from "I just cloned the pack" to "findings.md is on my desk"
 
 ## 1. Install the pack
 
-The pack is a directory of markdown files. There's nothing to build or compile — installation is copying the files into a location your AI coding harness reads as skill/agent definitions.
+The pack is a directory of markdown files. Installation means making those files discoverable by your AI coding harness as skills and agents.
 
-### Option A — Clone into your project
+### Option A — Claude Code (native plugin install, recommended)
 
-If you want the pack available only in one project:
+In any Claude Code session, run:
+
+```
+/plugin marketplace add jjw013/tech-debt-skill
+/plugin install tech-debt-skill@jjw013-tech-debt
+```
+
+The marketplace JSON in this repo takes care of the rest. Skills (`using-tech-debt-skills`, `tech-debt-audit`, `tech-debt-tickets`, `tech-debt-fix`) and agents (`debt-evaluator`, `technical-writer`, `senior-engineer`) are auto-registered; no paths to configure.
+
+To remove later: `/plugin uninstall tech-debt-skill@jjw013-tech-debt`.
+
+### Option B — Clone into your project (any harness)
+
+If you're using a harness without native plugin support, clone the pack directly:
 
 ```bash
 cd /path/to/your/project
 git clone https://github.com/jjw013/tech-debt-skill.git .tech-debt-skill
 ```
 
-Most harnesses will pick up skills from subdirectories; see your harness's instructions below.
+Most harnesses will pick up skills from subdirectories; see the harness-specific notes below.
 
-### Option B — Clone globally
+### Option C — Clone globally (any harness)
 
 If you want the pack available in every session:
 
@@ -29,15 +42,14 @@ git clone https://github.com/jjw013/tech-debt-skill.git ~/.tech-debt-skill
 
 Then point your harness at it via its skill/plugin configuration.
 
-### Option C — Per-harness specific paths
+### Per-harness notes (for Options B and C)
 
-Some harnesses have opinionated directories:
-
-- **Claude Code** — copy or symlink `skills/` and `agents/` into `~/.claude/plugins/tech-debt-skill/` (or your project's `.claude/` directory).
 - **Cursor** — configure the pack's path as a rule source in `.cursor/rules/`.
-- **Cline** — place in `.cline/skills/` or whatever your version uses.
+- **Cline** — place the pack under `.cline/skills/` or the path your Cline version expects.
+- **Aider** — reference the skill directories when invoking; Aider does not auto-discover.
+- **Continue.dev** — see Continue's rule/skill configuration docs.
 
-See the harness's own docs for skill-discovery paths.
+See [harness-compatibility.md](./harness-compatibility.md) for which pack capabilities work in which harness.
 
 ---
 

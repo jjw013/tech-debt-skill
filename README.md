@@ -52,7 +52,20 @@ Each category has its own checklist in [references/](./references/). The audit l
 
 ## Quickstart
 
-Install (any of these):
+### Claude Code (native plugin install)
+
+In any Claude Code session:
+
+```
+/plugin marketplace add jjw013/tech-debt-skill
+/plugin install tech-debt-skill@jjw013-tech-debt
+```
+
+That's it. Skills and agents register automatically; no paths to configure.
+
+### Other harnesses (Cursor, Cline, Aider, Codex, Continue, Roo)
+
+Clone the pack to a location your harness can discover as skill/rule content:
 
 ```bash
 # Per-project
@@ -62,9 +75,11 @@ git clone https://github.com/jjw013/tech-debt-skill.git /path/to/project/.tech-d
 git clone https://github.com/jjw013/tech-debt-skill.git ~/.tech-debt-skill
 ```
 
-Point your harness's skill/rule system at the installed directory. See [docs/getting-started.md](./docs/getting-started.md) for per-harness paths.
+Then point your harness's skill/rule system at the installed directory. See [docs/getting-started.md](./docs/getting-started.md) for per-harness paths and [docs/harness-compatibility.md](./docs/harness-compatibility.md) for which capabilities work where.
 
-Then say, in any agent session:
+### First run
+
+In any agent session:
 
 > "Run a tech debt audit on this repo."
 
