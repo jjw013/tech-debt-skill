@@ -87,9 +87,11 @@ Lock the mode for the session. Ask again if the user requests a change.
 
 Parse `findings.md`. Classify each finding:
 
-- **Tier A — Auto-candidate.** `auto_fixable: true`, `severity: low` or `medium`, not touching guardrail paths. These can batch-apply with group-level review only.
-- **Tier B — Per-finding consent.** `auto_fixable: false` but `severity: low` or `medium`, OR touching a guardrail path, OR a major dep bump. Show the user the fix plan for each; wait for confirmation.
+- **Tier A — Auto-candidate.** ALL of: `auto_fixable: true`, `severity: low` or `medium` (never `high` or `critical`), not touching guardrail paths, not a major dep bump. These can batch-apply with group-level review only.
+- **Tier B — Per-finding consent.** Everything not-Tier-A and not-Tier-C. Specifically this catches: any finding with `auto_fixable: false`; any finding with `severity: high` regardless of `auto_fixable`; any finding touching a guardrail path; any major dep bump. Show the user the fix plan for each; wait for confirmation.
 - **Tier C — Human-first.** `severity: critical` OR any finding tagged with `secrets`, `rotation-required`, or similar. The skill prepares context but does not modify code autonomously. Present full plan, ask for human to lead.
+
+**Rationale for the `high`-severity rule:** a high-severity finding that *looks* mechanically auto-fixable (e.g., a version-pin sweep) still benefits from the user seeing the plan first. The cost of a confirmation prompt is seconds; the cost of auto-applying a high-severity change and discovering it broke prod is much larger. When in doubt about which tier, pick the more cautious one.
 
 Show the classification summary:
 ```
@@ -136,6 +138,8 @@ For each group (in severity-descending order, so the most impactful fixes land f
 
 **Patch mode (mode 2 from step 2):**
 - No branches, commits, or pushes. For each group, produce a single `.patch` file in `tech-debt-patches/<group-name>.patch` using `git diff` format. No PR.
+- Each patch file opens with a `Subject: [tech-debt] TD-NNN — <title>` line followed by a short rationale, matching `git format-patch` convention — so the file is a ready-to-use commit message if the user applies with `git am` or pipes it into a manual commit.
+- After generating all Tier A patches, write a `summary.md` in the output directory listing the patch files, the tier-classification table, and any Tier B/C findings that will need separate handling. This makes the patches-mode run self-documenting.
 
 ### 6. Handle Tier B per-finding
 
@@ -148,6 +152,8 @@ For each Tier B finding, sequentially:
 5. On `skip`: record as "deferred"; don't block other findings.
 
 Tier B findings do NOT parallelize. Per-finding consent is the rate-limiting step.
+
+**Ordering with Tier A:** if a Tier B finding's file set overlaps a Tier A group that's already been dispatched or applied, handle the Tier B finding AFTER the Tier A group's PR has been merged (or patches applied). This avoids proposing a diff against a pre-Tier-A state that the user will need to manually rebase. When surfacing Tier B findings to the user, note any such dependency: *"TD-XYZ touches `apps/api/package.json`, which was also changed in Tier A group `tech-debt/deps-api` — recommend resolving that group first."*
 
 ### 7. Handle Tier C (human-first)
 
