@@ -1,0 +1,11 @@
+{
+  "name": "tech-debt-skill",
+  "description": "Harness-agnostic skill pack that audits a codebase for technical debt across ten categories, then either writes tickets or dispatches parallel fixes — with human-in-the-loop on anything that matters.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Joe Woods"
+  },
+  "homepage": "https://github.com/jjw013/tech-debt-skill",
+  "repository": "https://github.com/jjw013/tech-debt-skill",
+  "license": "MIT"
+}
